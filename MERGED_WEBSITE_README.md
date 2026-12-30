@@ -36,3 +36,9 @@ Open `http://127.0.0.1:8000/admin/`. Existing Django admin registration and sour
 - Faculty section uses the original UGS80 `templates/people/directory.html` card layout and flip interaction, including the separate Dean panel, photo/name/designation card front, and email/LinkedIn contact card back.
 - Main website visual design remains for the rest of the homepage.
 - Homepage is a standard vertical page flow (not a horizontal slider and not scroll-snap). Scrolling does not auto-navigate to another page. Clicking a navigation anchor smoothly scrolls to the chosen section.
+
+## Team & Contributors
+
+**Backend**
+* Gaurav Yadav (`gy443811@gmail.com`)
+* [Teammate Name] (`[teammate-email@gmail.com]`
