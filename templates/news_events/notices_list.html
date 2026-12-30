@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Official Notices | {{ site_settings.department_name|default:"SOET" }}{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <nav class="text-xs text-slate-500 mb-4">
+    <a href="{% url 'core:home' %}" class="hover:text-navy">Home</a>
+    <span class="mx-1.5">&gt;</span>
+    <span class="font-semibold text-navy">Notices</span>
+  </nav>
+
+  <h2 class="text-2xl md:text-3xl font-extrabold text-navy mb-6">Official Notices</h2>
+
+  <!-- Search Notices -->
+  <form method="get" class="mb-4 flex gap-2">
+    {% if selected_category %}
+      <input type="hidden" name="category" value="{{ selected_category }}" />
+    {% endif %}
+    <input
+      type="text"
+      name="q"
+      value="{{ query }}"
+      placeholder="Search notices..."
+      class="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-navy"
+    />
+    <button type="submit" class="px-5 py-2.5 rounded-lg bg-navy hover:bg-navy-light text-white text-sm font-semibold transition">Search</button>
+  </form>
+
+  <!-- Category Filter Pills (Wireframe Page 9) -->
+  <div class="flex flex-wrap gap-2 mb-6 text-xs">
+    <a href="{% url 'news_events:notices_list' %}{% if query %}?q={{ query }}{% endif %}"
+       class="px-4 py-2 rounded-lg font-semibold transition {% if not selected_category %}bg-navy text-white{% else %}bg-white border border-slate-200 text-slate-700 hover:border-gold{% endif %}">
+      All
+    </a>
+    {% for key, label in categories %}
+      <a href="?category={{ key }}{% if query %}&q={{ query }}{% endif %}"
+         class="px-4 py-2 rounded-lg font-semibold transition {% if selected_category == key %}bg-navy text-white{% else %}bg-white border border-slate-200 text-slate-700 hover:border-gold{% endif %}">
+        {{ label }}
+      </a>
+    {% endfor %}
+  </div>
+
+  <!-- Notices List -->
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm divide-y divide-slate-100">
+    {% for notice in page_obj %}
+      <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface/40 transition">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-lg bg-gold-soft text-gold flex items-center justify-center shrink-0 text-base">📄</div>
+          <div>
+            <h3 class="font-bold text-navy text-sm sm:text-base">
+              {{ notice.title }}
+              {% if notice.is_pinned %}
+                <span class="ml-2 px-2 py-0.5 rounded bg-gold text-navy text-[10px] font-extrabold uppercase">Pinned</span>
+              {% endif %}
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">
+              {{ notice.published_date|date:"d F Y" }} &nbsp;|&nbsp; <span class="font-semibold text-slate-700">{{ notice.get_category_display }}</span>
+            </p>
+            {% if notice.summary %}
+              <p class="text-xs text-slate-600 mt-1.5">{{ notice.summary }}</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0 text-xs font-bold">
+          {% if notice.attachment %}
+            <a href="{{ notice.attachment.url }}" target="_blank" class="px-3 py-1.5 rounded bg-surface border border-slate-200 text-navy hover:border-gold">View</a>
+            <a href="{{ notice.attachment.url }}" download class="px-3 py-1.5 rounded bg-navy text-white hover:bg-navy-light">Download</a>
+          {% else %}
+            <span class="text-slate-400 font-normal">No attachment</span>
+          {% endif %}
+        </div>
+      </div>
+    {% empty %}
+      <div class="p-8 text-center text-slate-500 text-sm">No notices found.</div>
+    {% endfor %}
+  </div>
+
+  <!-- Pagination -->
+  {% if page_obj.has_other_pages %}
+    <div class="mt-6 flex justify-center items-center gap-2 text-xs font-bold">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}{% if query %}&q={{ query }}{% endif %}" class="px-3 py-2 rounded border border-slate-300 bg-white hover:border-gold">&lt;</a>
+      {% endif %}
+      {% for num in page_obj.paginator.page_range %}
+        <a href="?page={{ num }}{% if selected_category %}&category={{ selected_category }}{% endif %}{% if query %}&q={{ query }}{% endif %}"
+           class="px-3 py-2 rounded border {% if page_obj.number == num %}bg-navy text-white border-navy{% else %}bg-white border-slate-300 text-navy hover:border-gold{% endif %}">
+          {{ num }}
+        </a>
+      {% endfor %}
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}{% if query %}&q={{ query }}{% endif %}" class="px-3 py-2 rounded border border-slate-300 bg-white hover:border-gold">&gt;</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

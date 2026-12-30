@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Search Results | {{ site_settings.department_name|default:"SOET" }}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <h2 class="text-2xl font-extrabold text-navy mb-2">Search Results</h2>
+  {% if query %}
+    <p class="text-sm text-slate-600 mb-6">Showing results for <span class="font-bold text-navy">"{{ query }}"</span></p>
+  {% else %}
+    <p class="text-sm text-slate-600 mb-6">Enter a keyword in the top search bar to search across notices, events, faculty, and academic documents.</p>
+  {% endif %}
+
+  {% if query %}
+    <div class="space-y-8">
+      {% if notices %}
+        <section class="bg-white rounded-xl border border-slate-200 p-6">
+          <h3 class="text-lg font-bold text-navy mb-3">Notices</h3>
+          <ul class="divide-y divide-slate-100 text-sm">
+            {% for n in notices %}
+              <li class="py-2 flex justify-between items-center">
+                <span>{{ n.title }}</span>
+                <a href="{% url 'news_events:notices_list' %}" class="text-xs font-bold text-navy hover:text-gold">View →</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      {% if events %}
+        <section class="bg-white rounded-xl border border-slate-200 p-6">
+          <h3 class="text-lg font-bold text-navy mb-3">Events &amp; Activities</h3>
+          <ul class="divide-y divide-slate-100 text-sm">
+            {% for e in events %}
+              <li class="py-2 flex justify-between items-center">
+                <span>{{ e.title }} ({{ e.event_date|date:"d M Y" }})</span>
+                <a href="{% url 'news_events:event_detail' e.slug %}" class="text-xs font-bold text-navy hover:text-gold">Details →</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      {% if faculty %}
+        <section class="bg-white rounded-xl border border-slate-200 p-6">
+          <h3 class="text-lg font-bold text-navy mb-3">Faculty &amp; Leadership</h3>
+          <ul class="divide-y divide-slate-100 text-sm">
+            {% for f in faculty %}
+              <li class="py-2 flex justify-between items-center">
+                <span>{{ f.name }} — {{ f.designation }} ({{ f.specialization }})</span>
+                <a href="{% url 'people:detail' f.slug %}" class="text-xs font-bold text-navy hover:text-gold">Profile →</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      {% if documents %}
+        <section class="bg-white rounded-xl border border-slate-200 p-6">
+          <h3 class="text-lg font-bold text-navy mb-3">Academic Documents</h3>
+          <ul class="divide-y divide-slate-100 text-sm">
+            {% for d in documents %}
+              <li class="py-2 flex justify-between items-center">
+                <span>[{{ d.get_doc_type_display }}] {{ d.title }}</span>
+                <a href="{% url 'academics:index' %}" class="text-xs font-bold text-navy hover:text-gold">Open →</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      {% if not notices and not events and not faculty and not documents %}
+        <div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
+          No matching records found for "{{ query }}".
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

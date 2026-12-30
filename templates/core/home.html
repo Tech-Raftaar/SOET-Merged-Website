@@ -1,0 +1,616 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}SOET | {{ site_settings.university_name|default:"Sanskaram University" }}{% endblock %}
+{% block extra_head %}
+<style>
+  .flip-card { perspective: 1200px; position: relative; height: 470px; }
+  .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.4,.2,.2,1); transform-style: preserve-3d; }
+  .flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+  .flip-card-front, .flip-card-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+  .flip-card-back { transform: rotateY(180deg); }
+  .flip-card[hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+  #home, #about, #academics, #faculty, #news, #committees, #research, #achievements, #department-highlights, #collaborators, #contact { scroll-margin-top: 100px; }
+  @media (prefers-reduced-motion: reduce) { .flip-card-inner { transition: none; } html { scroll-behavior: auto; } }
+</style>
+{% endblock %}
+{% block content %}
+  <!-- HERO (Main design + YUG profile content) -->
+  <section class="hero" id="home">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="pill"><span class="pulse"></span> ENGINEERING TOMORROW · INNOVATION TODAY</div>
+      <p class="hero-kicker">WELCOME TO THE</p>
+      <h1>School of Engineering<br><em>&amp; Technology</em></h1>
+      <p class="hero-text">Where curiosity becomes capability, ideas become innovation, and learners become tomorrow's technology leaders.</p>
+      <p class="hero-motto">{{ profile.hero_subtitle|default:"Shaping Engineers, Advancing Innovations"|upper }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#academics">Explore Academics <span>↗</span></a>
+        <a class="btn btn-outline" href="#about">Discover SOET</a>
+      </div>
+      <div class="hero-foot"><span>01 / 06</span><span class="line"></span><span>LEARN · INNOVATE · EXCEL</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="core"><div class="core-icon">⌘</div><span>BUILD THE FUTURE</span></div>
+      <div class="float-card card-ai">◈ <span>ARTIFICIAL INTELLIGENCE</span></div>
+      <div class="float-card card-robot">⚙ <span>ROBOTICS</span></div>
+      <div class="float-card card-code">&lt;/&gt; <span>SOFTWARE</span></div>
+      <div class="float-card card-drone">✧ <span>INNOVATION</span></div>
+    </div>
+    <div class="scroll-cue">SCROLL TO EXPLORE <span>↓</span></div>
+  </section>
+
+  <!-- QUICK STRIP (YUG AchievementStats) -->
+  <section class="quick-strip">
+    {% for stat in stats|slice:":4" %}
+      <div><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></div>
+    {% empty %}
+      <div><strong>60+ Acres</strong><span>Eco-friendly campus</span></div>
+      <div><strong>Apple iOS Lab</strong><span>Technology-enabled learning</span></div>
+      <div><strong>Industry Connect</strong><span>Learning beyond classrooms</span></div>
+      <div><strong>Project Based</strong><span>Hands-on education</span></div>
+    {% endfor %}
+  </section>
+
+  <!-- ABOUT SECTION (Main design + 100% YUG content) -->
+  <section class="section about-section" id="about">
+    <div class="section-heading">
+      <div>
+        <span class="section-tag">GET TO KNOW US</span>
+        <h2>Engineering with <em>purpose.</em></h2>
+      </div>
+      <p>Building a learning environment where strong fundamentals meet emerging technologies and real-world problem solving.</p>
+    </div>
+
+    <div class="about-layout">
+      <div class="about-visual {% if profile and profile.about_image %}about-visual-has-img{% endif %}">
+        {% if profile and profile.about_image %}
+          <img class="about-visual-bg" src="{{ profile.about_image.url }}" alt="SOET Campus &amp; Laboratories">
+          <div class="about-visual-overlay"></div>
+        {% endif %}
+        <div class="visual-label">SOET / {{ site_settings.university_name|default:"SANSKARAM"|upper }}</div>
+        <div class="visual-big">THINK<br><em>CREATE.</em><br>TRANSFORM.</div>
+        <div class="visual-bottom">A future-ready engineering community</div>
+      </div>
+
+      <div class="about-copy">
+        <h3>Department Overview</h3>
+        <p>{{ profile.about_summary|default:"The School of Engineering & Technology is dedicated to fostering innovation, creativity and excellence in engineering education. Its learning approach combines theoretical foundations, practical training, interdisciplinary collaboration and project-based learning." }}</p>
+        <p>Offering undergraduate and postgraduate programmes across Computer Science &amp; Engineering, Artificial Intelligence &amp; Machine Learning, Cyber Security, Information Technology, Electrical, Electronics, Mechanical, and Civil Engineering, the department blends strong theoretical foundations with hands-on laboratory training, interdisciplinary collaboration, and project-based learning.</p>
+        <p>Supported by industry-aligned facilities including the Apple Lab, Microsoft Lab, Robotics Lab, and Engineering Computing Lab, along with active student-led technical initiatives such as SOET Tech Raftaar and the Institution's Innovation Council (IIC), students are mentored to solve real-world engineering challenges and grow into ethical, future-ready technology leaders.</p>
+        <div class="about-tabs">
+          <article>
+            <span>01</span>
+            <div>
+              <h4>Our Vision</h4>
+              <p>{{ profile.vision|default:"To be a globally recognised school known for excellence in engineering education, research and innovation, contributing to technological progress and societal development." }}</p>
+            </div>
+          </article>
+          <article>
+            <span>02</span>
+            <div>
+              <h4>Our Mission</h4>
+              <p>{{ profile.mission|default:"To deliver contemporary technical education, strengthen practical and research skills, nurture ethical leadership, and inspire students to become creative problem-solvers." }}</p>
+            </div>
+          </article>
+        </div>
+        <div class="mt-6">
+          <a class="btn btn-navy-sm" href="{% url 'core:about' %}">Explore Full About Page <span>→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-cards">
+      <!-- Dean's Message (Real YUG content + photo) -->
+      <article class="info-card dean-message-card">
+        <span class="card-number">01 / LEADERSHIP</span>
+        <h3>Message from the Dean</h3>
+        <p class="dean-msg-text">{{ profile.dean_message|linebreaksbr }}</p>
+        <div class="dean-msg-author">
+          {% if dean and dean.photo %}
+            <img src="{{ dean.photo.url }}" alt="{{ dean.name }}" class="dean-msg-avatar">
+          {% endif %}
+          <div>
+            <strong>{{ dean.name|default:"Prof. Ganesh Kumar Dixit" }}</strong>
+            <span>{{ dean.designation|default:"Professor, Dean of SOET" }}</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Infrastructure & Laboratories (Real YUG labs) -->
+      <article class="info-card">
+        <span class="card-number">02 / CAMPUS</span>
+        <h3>Infrastructure &amp; Laboratories</h3>
+        <p>Hands-on industry-aligned laboratories supporting computing, cloud, embedded systems, IoT, robotics, and AI/ML innovation.</p>
+        <div class="lab-mini-grid">
+          {% for lab in labs %}
+            <div class="lab-mini-item">
+              <strong>{{ lab.name }}</strong>
+              {% if lab.description %}<span>{{ lab.description }}</span>{% endif %}
+            </div>
+          {% empty %}
+            <div class="lab-mini-item"><strong>Laboratories</strong><span>Details available on the About page.</span></div>
+          {% endfor %}
+        </div>
+        <a href="{% url 'core:about' %}#infrastructure">Explore infrastructure &amp; labs ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ACADEMICS SECTION (Main design + 100% YUG content) -->
+  <section class="section academics-section" id="academics">
+    <div class="section-heading">
+      <div>
+        <span class="section-tag">LEARN WITHOUT LIMITS</span>
+        <h2>Academics &amp; <em>resources.</em></h2>
+      </div>
+      <p>Find programme information, specializations, syllabus, previous year papers, and student learning resources in one place.</p>
+    </div>
+
+    <div class="program-grid program-grid-yug">
+      {% for prog in programs %}
+        <article class="program-card {% if forloop.first %}featured{% endif %}">
+          <div class="program-icon">{% if forloop.counter == 1 %}⌘{% elif forloop.counter == 2 %}&lt;/&gt;{% elif forloop.counter == 3 %}⌬{% else %}✳{% endif %}</div>
+          <span>{{ prog.get_level_display|upper }} · {{ prog.duration|upper }}</span>
+          <h3>{{ prog.name }}</h3>
+          <p>{{ prog.description|default:"Comprehensive academic pathway combining strong fundamentals with hands-on practical training." }}</p>
+          {% if prog.branches.all %}
+            <div class="prog-branches">
+              {% for branch in prog.branches.all %}
+                <span class="prog-branch-chip">{{ branch.name }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+          <a href="{% url 'academics:index' %}?program={{ prog.slug }}">Programme details &amp; docs ↗</a>
+        </article>
+      {% empty %}
+        <article class="program-card featured"><div class="program-icon">⌘</div><span>UNDERGRADUATE</span><h3>B.Tech Programmes</h3><p>Explore undergraduate engineering disciplines and specializations.</p><a href="{% url 'academics:index' %}">Explore academics ↗</a></article>
+      {% endfor %}
+    </div>
+
+    <div class="resource-head">
+      <div>
+        <span class="section-tag">STUDENT CORNER</span>
+        <h3>Academic resources</h3>
+      </div>
+      <a class="resource-all-link" href="{% url 'academics:index' %}">Open full Academics portal ↗</a>
+    </div>
+
+    <div class="resource-grid">
+      <a class="resource" href="{% url 'academics:index' %}#programs">
+        <span>⌘</span><b>Programs &amp; Specializations</b><small>{{ programs|length }} active degree programmes</small><i>↗</i>
+      </a>
+      <a class="resource" href="{% url 'academics:index' %}#syllabus">
+        <span>▤</span><b>Curriculum &amp; Syllabus</b><small>{{ syllabus_docs|length }} subject syllabus entries</small><i>↗</i>
+      </a>
+      <a class="resource" href="{% url 'academics:index' %}#pyqs">
+        <span>▧</span><b>Previous Year Papers (PYQ's)</b><small>{{ pyq_docs|length }} question paper entries</small><i>↗</i>
+      </a>
+      <a class="resource" href="{% url 'academics:index' %}#notes">
+        <span>▣</span><b>Notes &amp; Lab Manuals</b><small>{% if notes_docs %}{{ notes_docs|length }} study documents{% else %}Subject-wise notes &amp; manuals{% endif %}</small><i>↗</i>
+      </a>
+      <a class="resource" href="{% url 'academics:index' %}#calendar">
+        <span>▦</span><b>Academic Calendar</b><small>{% with first_cal=calendar_docs.first %}{{ first_cal.title|default:"University academic schedule" }}{% endwith %}</small><i>↗</i>
+      </a>
+      <a class="resource" href="{% url 'academics:index' %}#rules">
+        <span>⚖</span><b>Rules &amp; Regulations</b><small>{% with first_rule=rules_docs.first %}{{ first_rule.title|default:"Academic & exam regulations" }}{% endwith %}</small><i>↗</i>
+      </a>
+    </div>
+
+    {% if syllabus_docs %}
+      <div class="yug-docs-preview">
+        <div class="yug-docs-preview-head">
+          <h4>Featured Syllabus &amp; Subjects</h4>
+          <a href="{% url 'academics:index' %}#syllabus">Filter by program, branch &amp; semester →</a>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="yug-docs-table">
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Code</th>
+                <th>Program / Branch</th>
+                <th>Semester</th>
+                <th style="text-align:right;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for doc in syllabus_docs|slice:":6" %}
+                <tr>
+                  <td><strong>{{ doc.title }}</strong></td>
+                  <td>{{ doc.subject_code|default:"—" }}</td>
+                  <td>{% if doc.program %}{{ doc.program.name }}{% endif %}{% if doc.branch %} ({{ doc.branch.name }}){% endif %}</td>
+                  <td>{% if doc.semester %}Sem {{ doc.semester }}{% else %}—{% endif %}</td>
+                  <td style="text-align:right;">
+                    {% if doc.file %}
+                      <a href="{{ doc.file.url }}" target="_blank" rel="noopener">Download ↓</a>
+                    {% else %}
+                      <a href="{% url 'academics:index' %}?q={{ doc.subject_code|urlencode }}">View ↗</a>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% endif %}
+  </section>
+
+  <!-- FACULTY SECTION (Exact YUG directory layout & flip cards) -->
+  <section class="section faculty-section" id="faculty">
+    <div class="section-heading">
+      <div>
+        <span class="section-tag">GUIDANCE &amp; MENTORSHIP</span>
+        <h2>Meet our <em>faculty.</em></h2>
+      </div>
+      <p>Meet the academic leaders and faculty members of the School of Engineering &amp; Technology.</p>
+    </div>
+
+    {% if dean %}
+      <div class="bg-navy text-white rounded-2xl p-8 md:p-10 mb-10 shadow-lg flex flex-col md:flex-row items-center justify-between gap-8">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-8">
+          {% if dean.photo %}
+            <img src="{{ dean.photo.url }}" alt="{{ dean.name }}" class="w-40 h-48 rounded-2xl object-cover object-top border-2 border-gold shrink-0 shadow-md" />
+          {% else %}
+            <div class="w-40 h-48 rounded-2xl bg-white/10 text-gold flex items-center justify-center text-3xl font-bold border-2 border-gold shrink-0">
+              {{ dean.name|slice:":2"|upper }}
+            </div>
+          {% endif %}
+          <div class="text-center sm:text-left space-y-2">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">SCHOOL LEADERSHIP</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white m-0">{{ dean.name }}</h3>
+            <p class="text-base font-medium text-gold m-0">{{ dean.designation }}</p>
+            <p class="text-sm text-slate-300 pt-1 max-w-2xl leading-relaxed m-0">
+              {{ dean.bio|default:"Committed to academic excellence, innovation, research and the holistic development of future engineers." }}
+            </p>
+            <div class="pt-4 flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs sm:text-sm">
+              {% if dean.email %}
+                <a href="mailto:{{ dean.email }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-gold hover:text-navy text-white font-semibold transition">
+                  <span>✉</span>
+                  <span>{{ dean.email }}</span>
+                </a>
+              {% endif %}
+              {% if dean.linkedin_url %}
+                <a href="{{ dean.linkedin_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-gold hover:text-navy text-white font-semibold transition">
+                  <span class="font-bold">in</span>
+                  <span>LinkedIn</span>
+                </a>
+              {% else %}
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 text-slate-300 border border-white/15">
+                  <span class="font-bold">in</span>
+                  <span>LinkedIn (Coming Soon)</span>
+                </span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="hidden lg:block text-xs font-bold uppercase tracking-[0.25em] text-gold shrink-0 self-start">
+          DEAN
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <h3 class="text-2xl font-extrabold text-navy m-0">Faculty Members</h3>
+        <p class="text-xs text-slate-500 mt-1 mb-0">Click any card to view contact details</p>
+      </div>
+      <a href="{% url 'people:directory' %}" class="text-xs font-bold text-navy hover:text-gold transition">Open Full Directory ↗</a>
+    </div>
+
+    <div class="faculty-tools">
+      <input type="search" id="facultySearch" placeholder="⌕  Search faculty by name, designation, specialization..." aria-label="Search faculty">
+      <select id="facultyFilter" aria-label="Filter faculty specialization">
+        <option value="all">All Specializations</option>
+        {% for spec in specializations %}
+          <option value="{{ spec|lower }}">{{ spec }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Strictly 3 Flippable Cards Per Row on Desktop -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7" id="facultyGrid">
+      {% for member in faculty_list %}
+        <div
+          class="flip-card cursor-pointer select-none"
+          data-specialization="{{ member.specialization|lower }}"
+          onclick="this.classList.toggle('is-flipped')"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped');}"
+        >
+          <div class="flip-card-inner">
+            <!-- Front: Rounded Photo on Top + Clean White Bottom -->
+            <div class="flip-card-front bg-white rounded-3xl p-3 border border-solid border-slate-200 shadow-sm hover:shadow-md hover:border-gold transition flex flex-col">
+              <div class="w-full flex-1 rounded-2xl overflow-hidden bg-navy/5">
+                {% if member.photo %}
+                  <img src="{{ member.photo.url }}" alt="{{ member.name }}" class="w-full h-full object-cover object-top block" />
+                {% else %}
+                  <div class="w-full h-full bg-navy text-gold flex items-center justify-center text-3xl font-bold">
+                    {{ member.name|slice:":2"|upper }}
+                  </div>
+                {% endif %}
+              </div>
+              <div class="px-3 pt-4 pb-3 shrink-0 text-left">
+                <h4 class="font-extrabold text-xl text-navy leading-snug m-0">{{ member.name }}</h4>
+                <p class="text-sm text-slate-500 mt-1 mb-0">{{ member.designation }}</p>
+              </div>
+            </div>
+
+            <!-- Back: Contact Information (Email & LinkedIn) -->
+            <div class="flip-card-back bg-navy text-white rounded-3xl p-7 border-2 border-solid border-gold shadow-lg flex flex-col justify-between text-left">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">CONTACT INFORMATION</span>
+                <h4 class="font-extrabold text-xl text-white mt-2 mb-0">{{ member.name }}</h4>
+                <p class="text-sm text-gold font-medium mt-1 mb-0">{{ member.designation }}</p>
+                {% if member.specialization %}
+                  <p class="text-xs text-slate-300 mt-1 mb-0">{{ member.specialization }}</p>
+                {% endif %}
+              </div>
+
+              <div class="space-y-3 text-sm">
+                <div class="p-3.5 rounded-xl bg-white/10 border border-solid border-white/10">
+                  <div class="text-[11px] uppercase tracking-wider text-slate-300 mb-1">Email</div>
+                  {% if member.email %}
+                    <a href="mailto:{{ member.email }}" onclick="event.stopPropagation()" class="font-semibold text-white hover:text-gold break-all transition">
+                      {{ member.email }}
+                    </a>
+                  {% else %}
+                    <span class="text-slate-400 text-xs">Not provided</span>
+                  {% endif %}
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-white/10 border border-solid border-white/10">
+                  <div class="text-[11px] uppercase tracking-wider text-slate-300 mb-1">LinkedIn</div>
+                  {% if member.linkedin_url %}
+                    <a href="{{ member.linkedin_url }}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="font-semibold text-gold hover:underline">
+                      View LinkedIn Profile ↗
+                    </a>
+                  {% else %}
+                    <span class="text-slate-400 text-xs">Coming soon</span>
+                  {% endif %}
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-slate-300">
+                <span>Click card to flip back</span>
+                <a href="{% url 'people:detail' member.slug %}" onclick="event.stopPropagation()" class="text-gold font-semibold hover:underline">Profile →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="col-span-full bg-white rounded-xl border border-solid border-slate-200 p-8 text-center text-slate-500 text-sm">
+          No faculty members available.
+        </div>
+      {% endfor %}
+    </div>
+    <p id="facultyEmptyMsg" class="hidden text-center text-sm text-slate-500 py-8">No faculty members match your search.</p>
+  </section>
+
+  <!-- NEWS, EVENTS & NOTICES (Main dark navy design + 100% YUG content) -->
+  <section class="section news-section" id="news">
+    <div class="section-heading">
+      <div>
+        <span class="section-tag">WHAT'S HAPPENING</span>
+        <h2>News, events &amp; <em>notices.</em></h2>
+      </div>
+      <p>Keep students informed about department activities, upcoming fests, opportunities and official announcements.</p>
+    </div>
+
+    <div class="news-grid">
+      {% for event in upcoming_events|slice:":1" %}
+        <article class="news-card news-main">
+          {% if event.cover_image %}
+            <img class="news-image news-cover-img" src="{{ event.cover_image.url }}" alt="{{ event.title }}">
+          {% else %}
+            <div class="news-image image-tech"><span>UPCOMING EVENT</span><b>{{ event.title }}</b></div>
+          {% endif %}
+          <div class="news-body">
+            <span class="news-type">UPCOMING · {{ event.event_date|date:"d M Y" }}{% if event.venue %} · {{ event.venue }}{% endif %}</span>
+            <h3>{{ event.title }}</h3>
+            <p>{{ event.summary|truncatewords:30 }}</p>
+            <a href="{% url 'news_events:event_detail' event.slug %}">View event details ↗</a>
+          </div>
+        </article>
+      {% endfor %}
+
+      {% for event in past_events|slice:":2" %}
+        <article class="news-card">
+          {% if event.cover_image %}
+            <img class="news-image news-cover-img" src="{{ event.cover_image.url }}" alt="{{ event.title }}">
+          {% else %}
+            <div class="news-image image-workshop"><span>{{ event.get_category_display|upper }}</span><b>{{ event.title }}</b></div>
+          {% endif %}
+          <div class="news-body">
+            <span class="news-type">{{ event.get_category_display|upper }} · {{ event.event_date|date:"d M Y" }}</span>
+            <h3>{{ event.title }}</h3>
+            <p>{{ event.summary|default:event.venue|truncatewords:22 }}</p>
+            <a href="{% url 'news_events:event_detail' event.slug %}">View gallery &amp; report ↗</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <!-- Official Notices Board (Real YUG notices) -->
+    <div class="yug-notices-strip">
+      <div class="yug-notices-head">
+        <div>
+          <span class="section-tag">OFFICIAL NOTICE BOARD</span>
+          <h3>Latest Notices</h3>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a class="yug-pill-link" href="{% url 'news_events:events_list' %}">All Events &amp; Activities ↗</a>
+          <a class="yug-pill-link yug-pill-gold" href="{% url 'news_events:notices_list' %}">All Official Notices ↗</a>
+        </div>
+      </div>
+      <div class="yug-notices-grid">
+        {% for notice in latest_notices %}
+          <article class="yug-notice-card">
+            <span class="news-type">{{ notice.get_category_display|upper }} · {{ notice.published_date|date:"d M Y" }}</span>
+            <h4>{{ notice.title }}</h4>
+            {% if notice.summary %}
+              <p>{{ notice.summary|truncatewords:16 }}</p>
+            {% endif %}
+            {% if notice.attachment %}
+              <a href="{{ notice.attachment.url }}" target="_blank" rel="noopener">Open attachment ↗</a>
+            {% else %}
+              <a href="{% url 'news_events:notices_list' %}?category={{ notice.category }}">View notice board ↗</a>
+            {% endif %}
+          </article>
+        {% empty %}
+          <p class="editor-note" style="color:#aebdd2;">New notices published through the admin panel will appear here.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="event-types">
+      <a href="{% url 'news_events:events_list' %}?category=competition">01 · Technical competitions</a>
+      <a href="{% url 'news_events:events_list' %}?category=workshop">02 · Workshops &amp; seminars</a>
+      <a href="{% url 'news_events:events_list' %}?category=function">03 · Functions &amp; celebrations</a>
+      <a href="{% url 'news_events:events_list' %}?category=report">04 · Educational visits &amp; reports</a>
+    </div>
+  </section>
+
+  <!-- COMMITTEES SECTION (Main design + 100% YUG committees) -->
+  <section class="section committees-section" id="committees">
+    <div class="section-heading">
+      <div>
+        <span class="section-tag">STUDENT PARTICIPATION &amp; GOVERNANCE</span>
+        <h2>Committees that <em>connect.</em></h2>
+      </div>
+      <p>Official department committees, student support cells, and our flagship technical team SOET Tech Raftaar.</p>
+    </div>
+
+    <div class="committee-grid">
+      {% for comm in committees %}
+        <a class="committee-card-link {% if comm.is_special_team %}committee-featured{% endif %}" href="{% url 'committees:index' %}?committee={{ comm.slug }}">
+          <span>{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}{% if comm.is_special_team %} · FLAGSHIP TEAM{% endif %}</span>
+          <h3>{{ comm.name }}</h3>
+          <p>{{ comm.purpose_and_responsibilities|default:"View committee responsibilities, approved members and contact information."|truncatewords:20 }}</p>
+          <b>View members &amp; details ↗</b>
+        </a>
+      {% empty %}
+        <article><span>01</span><h3>Committees</h3><p>Committees and student teams can be configured in the admin panel.</p></article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- RESEARCH BAND (Main design) -->
+  <section class="research-band" id="research">
+    <div>
+      <span class="section-tag">EXPLORE THE UNKNOWN</span>
+      <h2>Research. Experiment.<br><em>Make an impact.</em></h2>
+      <p>Encouraging curiosity, interdisciplinary projects and practical exploration across AI/ML, Cyber Security, Robotics, IoT, Cloud Computing and modern software engineering inside our Apple, Microsoft, Robotics and Computing labs.</p>
+      <div class="flex flex-wrap gap-3 mt-4">
+        <a class="btn btn-light" href="{% url 'core:about' %}#infrastructure">Explore Labs &amp; Facilities ↗</a>
+        <a class="btn btn-outline" href="{% url 'news_events:events_list' %}">View Seminars &amp; Visits</a>
+      </div>
+    </div>
+    <div class="research-orb"><span>R&amp;D</span><small>IDEAS → PROTOTYPES → IMPACT</small></div>
+  </section>
+
+  <!-- ACHIEVEMENTS SECTION (Main design + YUG AchievementStats) -->
+  <section class="section achievements-section" id="achievements">
+    <div class="section-heading">
+      <div>
+        <span class="section-tag">MILESTONES &amp; MOMENTS</span>
+        <h2>Celebrate <em>achievement.</em></h2>
+      </div>
+      <p>Research publications, hands-on student projects, industry collaborations and department recognitions.</p>
+    </div>
+
+    <div class="achievement-grid">
+      {% for stat in stats %}
+        <article class="stat-card">
+          <span class="achievement-symbol">{% if stat.icon_name == 'book' %}✦{% elif stat.icon_name == 'rocket' %}⌘{% elif stat.icon_name == 'building' %}◎{% else %}♜{% endif %}</span>
+          <div class="stat-value">{{ stat.value }}</div>
+          <h3>{{ stat.label }}</h3>
+        </article>
+      {% empty %}
+        <article><span class="achievement-symbol">✦</span><h3>Academic Excellence</h3><p>Student achievements and milestones.</p></article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- DEPARTMENT HIGHLIGHTS (Real YUG horizontal carousel with dots) -->
+  {% if highlights %}
+  <section class="w-full bg-white py-16 border-t border-b border-solid border-slate-200/80" id="department-highlights">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="section-tag">SOET AT A GLANCE</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2 mb-0" style="font-family:'Space Grotesk',sans-serif;letter-spacing:-1.5px;">Department <em style="color:#e8a83a;font-style:normal;">Highlights.</em></h2>
+        </div>
+        <p class="text-sm text-slate-500 max-w-md m-0">Swipe or select dots below to explore key facilities, student builds, resources, and teams.</p>
+      </div>
+
+      <div id="highlights-track" class="flex gap-6 overflow-x-auto pb-4 scroll-smooth" style="scrollbar-width:thin;">
+        {% for item in highlights %}
+          {% if item.link_url %}
+            <a href="{{ item.link_url }}" class="highlight-card shrink-0 w-[290px] sm:w-[340px] bg-surface rounded-xl border border-solid border-slate-200 shadow-sm overflow-hidden hover:border-gold transition flex flex-col">
+              {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.title }}" class="w-full h-48 object-cover block" />
+              {% else %}
+                <div class="w-full h-48 bg-navy/5 flex items-center justify-center text-slate-400 text-sm">{{ item.title }}</div>
+              {% endif %}
+              <div class="p-6 flex-1">
+                <h3 class="font-bold text-navy text-lg m-0">{{ item.title }}</h3>
+                <p class="text-xs text-slate-600 mt-2 mb-0 leading-relaxed">{{ item.description }}</p>
+              </div>
+            </a>
+          {% else %}
+            <article class="highlight-card shrink-0 w-[290px] sm:w-[340px] bg-surface rounded-xl border border-solid border-slate-200 shadow-sm overflow-hidden flex flex-col">
+              {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.title }}" class="w-full h-48 object-cover block" />
+              {% else %}
+                <div class="w-full h-48 bg-navy/5 flex items-center justify-center text-slate-400 text-sm">{{ item.title }}</div>
+              {% endif %}
+              <div class="p-6 flex-1">
+                <h3 class="font-bold text-navy text-lg m-0">{{ item.title }}</h3>
+                <p class="text-xs text-slate-600 mt-2 mb-0 leading-relaxed">{{ item.description }}</p>
+              </div>
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div id="highlights-dots" class="flex items-center justify-center gap-2 mt-5">
+        {% for item in highlights %}
+          <button
+            type="button"
+            data-index="{{ forloop.counter0 }}"
+            aria-label="Go to {{ item.title }}"
+            class="highlight-dot h-2.5 rounded-full border-0 cursor-pointer transition-all {% if forloop.first %}w-6 bg-gold{% else %}w-2.5 bg-slate-300 hover:bg-navy/50{% endif %}"
+          ></button>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- COLLABORATORS (Real YUG partner logos) -->
+  <section class="w-full bg-[#E8EDF3] py-16" id="collaborators">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="section-tag">INDUSTRY &amp; ACADEMIC PARTNERS</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-2 mb-0" style="font-family:'Space Grotesk',sans-serif;">Our <em style="color:#e8a83a;font-style:normal;">Collaborators</em></h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+        {% for partner in collaborators %}
+          <div class="bg-white rounded-lg border border-solid border-slate-200/80 shadow-sm h-24 p-4 flex items-center justify-center hover:border-t-2 hover:border-t-navy hover:shadow-md transition" title="{{ partner.name }}">
+            {% if partner.logo %}
+              <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" class="max-h-14 max-w-full object-contain block" />
+            {% else %}
+              <span class="text-xs font-bold text-navy">{{ partner.name }}</span>
+            {% endif %}
+          </div>
+        {% empty %}
+          <p class="text-sm text-slate-500 col-span-full text-center">Collaborator logos will appear here.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

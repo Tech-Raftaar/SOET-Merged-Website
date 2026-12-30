@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}About | {{ site_settings.department_name|default:"SOET" }}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- Breadcrumb -->
+  <nav class="text-xs text-slate-500 mb-4">
+    <a href="{% url 'core:home' %}" class="hover:text-navy">Home</a>
+    <span class="mx-1.5">&gt;</span>
+    <span class="font-semibold text-navy">About</span>
+  </nav>
+
+  <div class="space-y-10">
+    <!-- Department Overview (No outer box, no image, expanded text) -->
+    <section id="overview" class="space-y-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold">SCHOOL OF ENGINEERING &amp; TECHNOLOGY</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-navy mt-1">Department Overview</h2>
+      </div>
+      <div class="space-y-4 text-slate-600 leading-relaxed text-sm md:text-base max-w-5xl">
+        <p>{{ profile.about_summary }}</p>
+        <p>
+          Offering undergraduate and postgraduate programmes across Computer Science &amp; Engineering, Artificial Intelligence &amp; Machine Learning, Cyber Security, Information Technology, Electrical, Electronics, Mechanical, and Civil Engineering, the department blends strong theoretical foundations with hands-on laboratory training, interdisciplinary collaboration, and project-based learning.
+        </p>
+        <p>
+          Supported by industry-aligned facilities including the Apple Lab, Microsoft Lab, Robotics Lab, and Engineering Computing Lab, along with active student-led technical initiatives such as SOET Tech Raftaar and the Institution's Innovation Council (IIC), students are mentored to solve real-world engineering challenges and grow into ethical, future-ready technology leaders.
+        </p>
+      </div>
+    </section>
+
+      <!-- Vision & Mission -->
+      <section id="vision-mission" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 border-t-4 border-t-navy">
+          <h3 class="text-lg font-bold text-navy mb-2">Vision</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">{{ profile.vision }}</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 border-t-4 border-t-gold">
+          <h3 class="text-lg font-bold text-navy mb-2">Mission</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">{{ profile.mission }}</p>
+        </div>
+      </section>
+
+      <!-- Infrastructure & Laboratories -->
+      <section id="infrastructure" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <h3 class="text-xl font-bold text-navy mb-4">Infrastructure &amp; Laboratories</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {% for lab in labs %}
+            <div class="rounded-lg border border-slate-200 overflow-hidden bg-surface/50">
+              {% if lab.image %}
+                <img src="{{ lab.image.url }}" alt="{{ lab.name }}" class="w-full h-32 object-cover" />
+              {% else %}
+                <div class="w-full h-32 bg-navy/5 flex items-center justify-center text-xs text-slate-400">Lab Photo</div>
+              {% endif %}
+              <div class="p-3">
+                <h4 class="text-sm font-bold text-navy text-center">{{ lab.name }}</h4>
+                {% if lab.description %}
+                  <p class="text-xs text-slate-500 mt-1 text-center line-clamp-2">{{ lab.description }}</p>
+                {% endif %}
+              </div>
+            </div>
+          {% empty %}
+            <p class="text-sm text-slate-500 col-span-full">Laboratory details coming soon.</p>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- Department Achievements -->
+      <section id="achievements" class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <h3 class="text-xl font-bold text-navy mb-4">Department Achievements</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {% for stat in stats %}
+            <div class="rounded-xl border border-slate-200 p-4 text-center bg-surface/50">
+              <div class="text-2xl font-extrabold text-navy">{{ stat.value }}</div>
+              <div class="text-xs font-medium text-slate-600 mt-1">{{ stat.label }}</div>
+            </div>
+          {% empty %}
+            <p class="text-sm text-slate-500 col-span-full">Stats will appear here.</p>
+          {% endfor %}
+        </div>
+      </section>
+  </div>
+</div>
+{% endblock %}

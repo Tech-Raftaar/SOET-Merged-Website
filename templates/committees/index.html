@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Committees &amp; Teams | {{ site_settings.department_name|default:"SOET" }}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <nav class="text-xs text-slate-500 mb-4">
+    <a href="{% url 'core:home' %}" class="hover:text-navy">Home</a>
+    <span class="mx-1.5">&gt;</span>
+    <span class="font-semibold text-navy">Committees</span>
+  </nav>
+
+  <h2 class="text-2xl md:text-3xl font-extrabold text-navy mb-6">Committees &amp; Teams</h2>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Left Sidebar Committee Switcher (Wireframe Page 7) -->
+    <aside class="lg:col-span-3">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden sticky top-16">
+        {% for comm in committees %}
+          <a href="?committee={{ comm.slug }}"
+             class="block px-4 py-3 text-sm border-b border-slate-100 last:border-b-0 transition {% if active_committee and active_committee.id == comm.id %}bg-navy text-gold font-bold{% else %}text-slate-700 font-medium hover:bg-gold-soft hover:text-navy{% endif %}">
+            {{ comm.name }}
+          </a>
+        {% empty %}
+          <div class="p-4 text-xs text-slate-500">No committees configured.</div>
+        {% endfor %}
+      </div>
+    </aside>
+
+    <!-- Committee / Team Details -->
+    <div class="lg:col-span-9">
+      {% if active_committee %}
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 md:p-8 space-y-6">
+          <div class="border-b border-slate-100 pb-4">
+            <h3 class="text-2xl font-extrabold text-navy">{{ active_committee.name }}</h3>
+          </div>
+
+          {% if active_committee.purpose_and_responsibilities %}
+            <div>
+              <h4 class="text-sm font-bold uppercase tracking-wider text-gold mb-2">Purpose &amp; Responsibilities</h4>
+              <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">{{ active_committee.purpose_and_responsibilities }}</p>
+            </div>
+          {% endif %}
+
+          <!-- Approved Members / Team Members -->
+          <div>
+            <h4 class="text-sm font-bold uppercase tracking-wider text-navy mb-3">
+              {% if active_committee.is_special_team %}Team Members{% else %}Approved Members{% endif %}
+            </h4>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-surface text-navy border-b border-slate-200 text-xs uppercase">
+                    <th class="py-2.5 px-4 font-bold">#</th>
+                    <th class="py-2.5 px-4 font-bold">Name</th>
+                    <th class="py-2.5 px-4 font-bold">Role</th>
+                    <th class="py-2.5 px-4 font-bold">Designation</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  {% for member in active_committee.members.all %}
+                    <tr>
+                      <td class="py-2.5 px-4 text-slate-500">{{ forloop.counter }}</td>
+                      <td class="py-2.5 px-4 font-semibold text-navy">{{ member.name }}</td>
+                      <td class="py-2.5 px-4 text-gold font-semibold">{{ member.role }}</td>
+                      <td class="py-2.5 px-4 text-slate-600">{{ member.designation|default:"—" }}</td>
+                    </tr>
+                  {% empty %}
+                    <tr><td colspan="4" class="py-4 px-4 text-xs text-slate-500">Members can be added in Admin.</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Special Team: Projects & Achievements (SOET Tech Raftaar) -->
+          {% if active_committee.is_special_team %}
+            <div class="pt-4 border-t border-slate-100">
+              <h4 class="text-sm font-bold uppercase tracking-wider text-navy mb-3">Team Projects</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {% for proj in active_committee.projects.all %}
+                  <div class="p-4 rounded-lg border border-slate-200 bg-surface/50">
+                    <div class="flex items-center justify-between">
+                      <h5 class="font-bold text-navy text-sm">{{ proj.title }}</h5>
+                      {% if proj.year %}<span class="text-xs font-semibold text-gold">{{ proj.year }}</span>{% endif %}
+                    </div>
+                    <p class="text-xs text-slate-600 mt-1.5">{{ proj.description }}</p>
+                  </div>
+                {% empty %}
+                  <p class="text-xs text-slate-500">Projects coming soon.</p>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100">
+              <h4 class="text-sm font-bold uppercase tracking-wider text-navy mb-3">Team Achievements</h4>
+              <ul class="space-y-2 text-sm">
+                {% for ach in active_committee.achievements.all %}
+                  <li class="p-3 rounded-lg bg-surface/50 border border-slate-100">
+                    <span class="font-bold text-navy">{{ ach.title }}</span>
+                    {% if ach.year %}<span class="text-xs text-gold font-semibold ml-1">({{ ach.year }})</span>{% endif %}
+                    {% if ach.description %}<p class="text-xs text-slate-600 mt-1">{{ ach.description }}</p>{% endif %}
+                  </li>
+                {% empty %}
+                  <li class="text-xs text-slate-500">Achievements coming soon.</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+
+          <!-- Grievance Process & Contact (No interactive form per user decision) -->
+          {% if active_committee.grievance_process or active_committee.contact_email or active_committee.contact_phone %}
+            <div class="pt-4 border-t border-slate-100 bg-surface/60 rounded-xl p-5">
+              <h4 class="text-sm font-bold uppercase tracking-wider text-navy mb-2">Grievance Process &amp; Contact</h4>
+              {% if active_committee.grievance_process %}
+                <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line mb-4">{{ active_committee.grievance_process }}</p>
+              {% endif %}
+              <div class="flex flex-wrap gap-6 text-xs">
+                {% if active_committee.contact_email %}
+                  <div>
+                    <span class="font-bold text-navy">Email:</span>
+                    <a href="mailto:{{ active_committee.contact_email }}" class="text-navy hover:text-gold font-semibold ml-1">{{ active_committee.contact_email }}</a>
+                  </div>
+                {% endif %}
+                {% if active_committee.contact_phone %}
+                  <div>
+                    <span class="font-bold text-navy">Phone:</span>
+                    <span class="text-slate-700 font-semibold ml-1">{{ active_committee.contact_phone }}</span>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

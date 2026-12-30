@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ member.name }} | {{ site_settings.department_name|default:"SOET" }}{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <nav class="text-xs text-slate-500 mb-4">
+    <a href="{% url 'core:home' %}" class="hover:text-navy">Home</a>
+    <span class="mx-1.5">&gt;</span>
+    <a href="{% url 'people:directory' %}" class="hover:text-navy">Faculty</a>
+    <span class="mx-1.5">&gt;</span>
+    <span class="font-semibold text-navy">{{ member.name }}</span>
+  </nav>
+
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+    <div class="md:col-span-4 text-center">
+      {% if member.photo %}
+        <img src="{{ member.photo.url }}" alt="{{ member.name }}" class="w-48 h-48 mx-auto rounded-2xl object-cover object-top border-4 border-gold shadow" />
+      {% else %}
+        <div class="w-48 h-48 mx-auto rounded-2xl bg-navy text-gold flex items-center justify-center text-4xl font-bold">
+          {{ member.name|slice:":2"|upper }}
+        </div>
+      {% endif %}
+      <span class="inline-block mt-4 px-3 py-1 rounded-full bg-gold-soft text-navy text-xs font-bold uppercase">
+        {{ member.get_role_type_display }}
+      </span>
+    </div>
+
+    <div class="md:col-span-8">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-navy">{{ member.name }}</h2>
+      <p class="text-base font-semibold text-gold mt-1">{{ member.designation }}</p>
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-surface p-4 rounded-lg border border-slate-200">
+        <div><span class="font-bold text-navy">Specialization:</span> {{ member.specialization }}</div>
+        {% if member.qualification %}
+          <div><span class="font-bold text-navy">Qualification:</span> {{ member.qualification }}</div>
+        {% endif %}
+        {% if member.email %}
+          <div><span class="font-bold text-navy">Email:</span> <a href="mailto:{{ member.email }}" class="hover:text-gold">{{ member.email }}</a></div>
+        {% endif %}
+        {% if member.phone %}
+          <div><span class="font-bold text-navy">Phone:</span> {{ member.phone }}</div>
+        {% endif %}
+      </div>
+
+      <div class="mt-6">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-navy mb-2">Biography &amp; Research Interests</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          {{ member.bio|default:"Faculty member at the School of Engineering & Technology, Sanskaram University." }}
+        </p>
+      </div>
+
+      <a href="{% url 'people:directory' %}" class="inline-flex items-center gap-2 mt-8 text-xs font-bold text-navy hover:text-gold transition">
+        ← Back to People Directory
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

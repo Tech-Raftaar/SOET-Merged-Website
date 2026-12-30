@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | {{ site_settings.department_name|default:"SOET" }}{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <nav class="text-xs text-slate-500 mb-4">
+    <a href="{% url 'core:home' %}" class="hover:text-navy">Home</a>
+    <span class="mx-1.5">&gt;</span>
+    <span class="font-semibold text-navy">Contact</span>
+  </nav>
+
+  <h2 class="text-2xl md:text-3xl font-extrabold text-navy mb-6">Contact Engineering and Technology</h2>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Department Contact Details -->
+    <div class="lg:col-span-6 space-y-6">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <h3 class="text-lg font-bold text-navy mb-4">Department Contact Details</h3>
+        <div class="space-y-4 text-sm text-slate-700">
+          <div class="flex items-start gap-3">
+            <span class="text-gold text-lg">📍</span>
+            <div>
+              <div class="font-semibold text-navy">Address</div>
+              <p class="text-slate-600">{{ site_settings.address|default:"Department of Engineering & Technology, Sanskaram University, Jhajjar, Haryana" }}</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-gold text-lg">✉</span>
+            <div>
+              <div class="font-semibold text-navy">Email</div>
+              <a href="mailto:{{ site_settings.top_email|default:'soet@sanskaramuniversity.ac.in' }}" class="text-navy hover:text-gold transition">
+                {{ site_settings.top_email|default:"soet@sanskaramuniversity.ac.in" }}
+              </a>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-gold text-lg">📞</span>
+            <div>
+              <div class="font-semibold text-navy">Phone</div>
+              <a href="tel:{{ site_settings.top_phone|default:'+911251200000' }}" class="text-navy hover:text-gold transition">
+                {{ site_settings.top_phone|default:"+91 1251-200000" }}
+              </a>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-gold text-lg">🕒</span>
+            <div>
+              <div class="font-semibold text-navy">Office Hours</div>
+              <p class="text-slate-600">{{ site_settings.office_hours|default:"Mon – Sat: 9:00 AM – 5:00 PM" }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+        <h3 class="text-lg font-bold text-navy mb-3">Quick Links</h3>
+        <ul class="space-y-2 text-sm">
+          {% for link in quick_links %}
+            <li>
+              <a href="{{ link.url }}" target="_blank" rel="noopener" class="text-navy hover:text-gold font-medium flex items-center gap-2">
+                <span>•</span> {{ link.label }} <span>↗</span>
+              </a>
+            </li>
+          {% empty %}
+            <li class="text-slate-500">University Website links can be added in Admin.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Location Map -->
+    <div class="lg:col-span-6">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 h-full flex flex-col">
+        <h3 class="text-lg font-bold text-navy mb-4">Location</h3>
+        <div class="flex-1 min-h-[300px] rounded-lg overflow-hidden border border-slate-200 bg-surface">
+          {% if site_settings and site_settings.maps_embed_url %}
+            <iframe src="{{ site_settings.maps_embed_url }}" class="w-full h-full min-h-[300px]" style="border:0;" allowfullscreen loading="lazy"></iframe>
+          {% else %}
+            <iframe
+              src="https://maps.google.com/maps?q=Sanskaram%20University%20Jhajjar%20Haryana&t=&z=13&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full min-h-[300px]"
+              style="border:0;"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          {% endif %}
+        </div>
+        <a href="{{ site_settings.maps_link_url|default:'https://maps.google.com/?q=Sanskaram+University+Jhajjar+Haryana' }}"
+           target="_blank"
+           rel="noopener"
+           class="inline-flex items-center gap-2 mt-4 text-sm font-bold text-navy hover:text-gold transition">
+          View large on Maps <span>→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

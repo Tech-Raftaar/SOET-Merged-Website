@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.title }} | {{ site_settings.department_name|default:"SOET" }}{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <nav class="text-xs text-slate-500 mb-4">
+    <a href="{% url 'core:home' %}" class="hover:text-navy">Home</a>
+    <span class="mx-1.5">&gt;</span>
+    <a href="{% url 'news_events:events_list' %}" class="hover:text-navy">Events &amp; Activities</a>
+    <span class="mx-1.5">&gt;</span>
+    <span class="font-semibold text-navy">{{ event.title }}</span>
+  </nav>
+
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 md:p-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <div class="md:col-span-5">
+        {% if event.cover_image %}
+          <img src="{{ event.cover_image.url }}" alt="{{ event.title }}" class="w-full h-64 object-cover rounded-xl border border-slate-200" />
+        {% endif %}
+      </div>
+      <div class="md:col-span-7">
+        <span class="inline-block px-3 py-1 rounded-full bg-gold-soft text-navy text-xs font-bold uppercase mb-2">
+          {{ event.get_category_display }}
+        </span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-navy">{{ event.title }}</h2>
+        <p class="text-sm font-semibold text-slate-600 mt-2">
+          {{ event.event_date|date:"d F Y" }} {% if event.event_time %}| {{ event.event_time }}{% endif %}
+        </p>
+        <p class="text-sm font-medium text-gold mt-0.5">{{ event.venue }}</p>
+        <p class="text-sm text-slate-600 mt-4 leading-relaxed">{{ event.summary }}</p>
+      </div>
+    </div>
+
+    {% if event.details %}
+      <div class="mt-8 pt-6 border-t border-slate-100">
+        <h3 class="text-lg font-bold text-navy mb-2">More Information</h3>
+        <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">{{ event.details }}</p>
+      </div>
+    {% endif %}
+
+    {% if event.images.all %}
+      <div class="mt-8 pt-6 border-t border-slate-100">
+        <h3 class="text-lg font-bold text-navy mb-4">Images</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          {% for img in event.images.all %}
+            <a href="{{ img.image.url }}" target="_blank" class="block rounded-lg overflow-hidden border border-slate-200 hover:border-gold transition">
+              <img src="{{ img.image.url }}" alt="{{ img.caption|default:event.title }}" class="w-full h-36 object-cover" />
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="mt-8">
+      <a href="{% url 'news_events:events_list' %}" class="text-xs font-bold text-navy hover:text-gold">← Back to Events &amp; Activities</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
