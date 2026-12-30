@@ -40,5 +40,5 @@ Open `http://127.0.0.1:8000/admin/`. Existing Django admin registration and sour
 ## Team & Contributors
 
 **Backend**
-* Gaurav Yadav (`gy443811@gmail.com`)
-* [Teammate Name] (`[teammate-email@gmail.com]`
+* Gaurav Yadav (`https://github.com/gy443811`)
+* [Teammate Name] (`[teammate-Github profilr]`
